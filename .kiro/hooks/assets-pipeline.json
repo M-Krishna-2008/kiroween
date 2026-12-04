@@ -1,0 +1,25 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "assets-pipeline-on-create",
+      "description": "When a source file is added under assets/, ask the agent to run the asset pipeline and report errors.",
+      "trigger": "PostFileCreate",
+      "matcher": "(^|[\\\\/])assets[\\\\/]",
+      "action": {
+        "type": "agent",
+        "prompt": "A source file under assets/ was added. Run `npm run assets` from the repo root, once, after the last asset change in this turn. Report: (1) any error or non-zero exit code, (2) every output line that starts with WARNING or Missing, (3) which generated files changed under public/ and src/content/. Do not edit assets/ or scripts/. Remember that the script deletes and rewrites public/img/bats/ and overwrites src/content/arcadeSprites.json and src/content/handFrames.json. Source files are matched by name pattern or pixel size, so also say if the new file was picked up by any step."
+      }
+    },
+    {
+      "name": "assets-pipeline-on-save",
+      "description": "When a source file under assets/ changes, ask the agent to run the asset pipeline and report errors.",
+      "trigger": "PostFileSave",
+      "matcher": "(^|[\\\\/])assets[\\\\/]",
+      "action": {
+        "type": "agent",
+        "prompt": "A source file under assets/ changed. Run `npm run assets` from the repo root, once, after the last asset change in this turn. Report: (1) any error or non-zero exit code, (2) every output line that starts with WARNING or Missing, (3) which generated files changed under public/ and src/content/. Do not edit assets/ or scripts/. Remember that the script deletes and rewrites public/img/bats/ and overwrites src/content/arcadeSprites.json and src/content/handFrames.json. Source files are matched by name pattern or pixel size, so also say if the changed file was picked up by any step."
+      }
+    }
+  ]
+}

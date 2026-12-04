@@ -1,0 +1,795 @@
+/* ============================================================================
+   Dates -> Registration Bat Tide + Registration Section (#000000 pure black)
+   ============================================================================ */
+
+/* Fixed Ragged Rising Tide Panel & Upward Bat Canvas */
+.bat-tide-curtain {
+  position: fixed;
+  inset-inline: 0;
+  inset-block-start: calc(var(--ragged-edge-h, 96px) * -1);
+  block-size: calc(130dvh + var(--ragged-edge-h, 96px));
+  z-index: 49;
+  pointer-events: none;
+  will-change: transform, opacity;
+  display: flex;
+  flex-direction: column;
+}
+
+.bat-tide-ragged-svg {
+  inline-size: 100%;
+  block-size: var(--ragged-edge-h, 96px);
+  flex-shrink: 0;
+  display: block;
+}
+
+.bat-tide-solid {
+  flex: 1;
+  inline-size: 100%;
+  background-color: #000000;
+}
+
+.bat-tide-canvas {
+  position: fixed;
+  inset: 0;
+  inline-size: 100vw;
+  block-size: 100dvh;
+  z-index: 52;
+  pointer-events: none;
+}
+
+/* Registration Section: strictly #000000 background, seamless overlap under Dates */
+.registration {
+  --reg-eyebrow-size: clamp(0.95rem, 1.15vw, 1.0625rem);
+  --reg-heading-size: clamp(2.35rem, 4vw, 3.5rem);
+  --reg-label-size: 0.95rem;
+  --reg-input-size: 1.04rem;
+  --reg-helper-size: 0.9rem;
+  --reg-overlap-vh: 24;
+
+  position: relative;
+  z-index: 1;
+  inline-size: 100%;
+  min-block-size: 100dvh;
+  margin-block-start: calc(var(--reg-overlap-vh) * -1vh);
+  padding-block: calc(var(--reg-overlap-vh) * 1vh + clamp(3rem, 6vh, 4.75rem)) clamp(8rem, 24vh, 14rem);
+  padding-inline: clamp(1.25rem, 4.5vw, 4rem);
+  background-color: #000000;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 130dvh;
+  overflow: clip;
+  display: flex;
+  align-items: center;
+}
+
+.reg-fallback-gradient {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  block-size: 40vh;
+  background: linear-gradient(to bottom, transparent 0%, #000000 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Subtle CSS drifting embers (very low opacity) */
+.reg-embers {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.reg-ember {
+  position: absolute;
+  inset-inline-start: var(--rx, 50%);
+  inset-block-start: var(--ry, 70%);
+  inline-size: var(--rsize, 2px);
+  block-size: var(--rsize, 2px);
+  border-radius: 50%;
+  background-color: var(--rcolor, #ff7a18);
+  opacity: 0.18;
+  box-shadow: 0 0 8px var(--rcolor, #ff7a18);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .reg-ember {
+    opacity: 0;
+    animation: regEmberFloat var(--rdur, 7s) ease-in-out var(--rdelay, 0s) infinite;
+  }
+}
+
+@keyframes regEmberFloat {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.7);
+  }
+  25% {
+    opacity: 0.24;
+  }
+  75% {
+    opacity: 0.16;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--rdrift, 10px), -64px, 0) scale(1.1);
+  }
+}
+
+/* 2-Column Desktop Grid: 42% video / 58% form card */
+.reg-container {
+  position: relative;
+  z-index: 2;
+  inline-size: 100%;
+  max-inline-size: 1320px;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 0.42fr) minmax(0, 0.58fr);
+  align-items: center;
+  gap: clamp(2rem, 4.5vw, 4.5rem);
+}
+
+/* Left Column: Portrait Video in Pure Black Darkness */
+.reg-video-col {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.9rem;
+  min-inline-size: 0;
+}
+
+.reg-orange-glow {
+  position: absolute;
+  inset-inline-start: 46%;
+  inset-block-start: 48%;
+  inline-size: min(110%, 480px);
+  aspect-ratio: 3 / 4;
+  transform: translate3d(-50%, -50%, 0);
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 118, 28, 0.22) 0%,
+    rgba(224, 24, 45, 0.12) 42%,
+    transparent 72%
+  );
+  filter: blur(26px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .reg-orange-glow {
+    animation: regOrangeBreathe 5.2s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes regOrangeBreathe {
+  from {
+    opacity: 0.72;
+    transform: translate3d(-50%, -50%, 0) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(-50%, -50%, 0) scale(1.06);
+  }
+}
+
+.reg-video-stage {
+  position: relative;
+  z-index: 1;
+  background-color: #000000;
+  inline-size: 100%;
+  max-inline-size: 460px;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.reg-video {
+  display: block;
+  inline-size: 100%;
+  block-size: min(85vh, 780px);
+  object-fit: contain;
+  object-position: left center;
+  background-color: #000000;
+  mix-blend-mode: screen;
+  /* 12% soft fade feather on all four edges prevents any encoder black rectangle seam */
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 12%, #000 88%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 12%, #000 88%, transparent 100%);
+  mask-composite: intersect;
+}
+
+.reg-video-caption {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  font-family: var(--f-main);
+  font-weight: var(--w-main);
+  font-size: 1.02rem;
+  line-height: 1.35;
+  letter-spacing: 0.08em;
+  color: var(--rose);
+  text-shadow: 0 0 12px rgba(255, 118, 28, 0.25);
+}
+
+/* Right Column: Premium Dark Glass Card */
+.reg-form-col {
+  min-inline-size: 0;
+}
+
+@property --reg-conic-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.reg-card {
+  position: relative;
+  border-radius: 24px;
+  background: rgba(25, 18, 22, 0.72);
+  backdrop-filter: blur(18px) saturate(1.1);
+  -webkit-backdrop-filter: blur(18px) saturate(1.1);
+  border: 1px solid var(--wine);
+  box-shadow:
+    inset 0 1px 0 rgba(239, 228, 230, 0.14),
+    0 24px 64px rgba(0, 0, 0, 0.92),
+    0 0 42px rgba(161, 15, 31, 0.18);
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  overflow: hidden;
+}
+
+/* Slowly rotating crimson conic-gradient outer rim glow */
+.reg-card-glow-ring {
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(
+    from var(--reg-conic-angle, 0deg),
+    rgba(224, 24, 45, 0.65) 0deg,
+    rgba(116, 28, 50, 0.15) 95deg,
+    rgba(224, 24, 45, 0.5) 195deg,
+    rgba(116, 28, 50, 0.15) 280deg,
+    rgba(224, 24, 45, 0.65) 360deg
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 3;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .reg-card-glow-ring {
+    animation: regRotateRim 12s linear infinite;
+  }
+}
+
+@keyframes regRotateRim {
+  to {
+    --reg-conic-angle: 360deg;
+  }
+}
+
+.reg-card-veins {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-image: url('/img/nav-veins.webp');
+  background-size: cover;
+  background-position: center;
+  opacity: 0.2;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.reg-cobweb {
+  position: absolute;
+  inline-size: 62px;
+  block-size: 62px;
+  color: rgba(194, 163, 167, 0.2);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.reg-cobweb--tl { inset-block-start: 0; inset-inline-start: 0; }
+.reg-cobweb--tr { inset-block-start: 0; inset-inline-end: 0; }
+.reg-cobweb--bl { inset-block-end: 0; inset-inline-start: 0; }
+.reg-cobweb--br { inset-block-end: 0; inset-inline-end: 0; }
+
+.reg-card-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+/* 5-Segment Top Progress Strip */
+.reg-progress {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.reg-progress-seg {
+  block-size: 5px;
+  border-radius: 9999px;
+  background-color: rgba(116, 28, 50, 0.45);
+  border: 1px solid rgba(116, 28, 50, 0.7);
+  transition: background-color 240ms ease, box-shadow 240ms ease, border-color 240ms ease;
+}
+
+.reg-progress-seg.is-lit {
+  background-color: var(--blood-glow);
+  border-color: var(--blood-glow);
+  box-shadow: 0 0 12px rgba(224, 24, 45, 0.85);
+}
+
+.reg-card-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.reg-eyebrow {
+  margin: 0;
+  font-family: var(--f-main);
+  font-size: var(--reg-eyebrow-size);
+  font-weight: var(--w-main);
+  line-height: 1.25;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--blood-glow);
+}
+
+.reg-heading {
+  margin: 0;
+  font-family: var(--f-main);
+  font-size: var(--reg-heading-size);
+  font-weight: var(--w-main);
+  line-height: 1.06;
+  letter-spacing: 0.025em;
+  color: var(--text);
+  text-shadow:
+    0 2px 12px rgba(0, 0, 0, 0.9),
+    0 0 24px rgba(224, 24, 45, 0.42);
+}
+
+.reg-subtitle {
+  margin: 0;
+  font-family: var(--f-main);
+  font-size: 1rem;
+  font-weight: var(--w-main);
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  color: var(--rose);
+}
+
+/* Form Layout & Field Rows */
+.reg-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.reg-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 74px;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.reg-field-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-inline-size: 0;
+}
+
+.reg-label {
+  font-family: var(--f-main);
+  font-size: var(--reg-label-size);
+  font-weight: var(--w-main);
+  line-height: 1.2;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--rose);
+}
+
+.reg-input {
+  inline-size: 100%;
+  appearance: none;
+  padding: 0.72rem 0.95rem;
+  border-radius: 14px;
+  background-color: rgba(12, 8, 10, 0.92);
+  border: 1px solid var(--wine);
+  color: var(--text);
+  font-family: var(--f-main);
+  font-size: var(--reg-input-size);
+  font-weight: var(--w-main);
+  line-height: 1.35;
+  letter-spacing: 0.03em;
+  transition:
+    border-color 200ms ease,
+    box-shadow 200ms ease,
+    background-color 200ms ease;
+}
+
+.reg-input::placeholder {
+  color: rgba(194, 163, 167, 0.52);
+}
+
+.reg-input:focus {
+  outline: none;
+  border-color: var(--blood-glow);
+  box-shadow: 0 0 0 3px rgba(224, 24, 45, 0.32), 0 0 18px rgba(224, 24, 45, 0.35);
+}
+
+.reg-input:focus-visible {
+  outline: 2px solid var(--rose);
+  outline-offset: 2px;
+}
+
+/* State-reactive borders: angry red flash, typing amber, happy warm gold/--rose */
+.reg-row--angry .reg-input,
+.reg-row--angry .reg-seg-btn,
+.reg-row--angry .reg-track-chip {
+  border-color: var(--blood-glow);
+  box-shadow: 0 0 14px rgba(224, 24, 45, 0.38);
+}
+
+.reg-row--happy .reg-input {
+  border-color: var(--rose);
+  box-shadow:
+    0 0 14px rgba(244, 184, 96, 0.24),
+    0 0 0 1px rgba(194, 163, 167, 0.35);
+}
+
+.reg-row--typing .reg-input {
+  border-color: rgba(235, 164, 92, 0.65);
+}
+
+.reg-helper {
+  margin: 0;
+  font-family: var(--f-main);
+  font-size: var(--reg-helper-size);
+  font-weight: var(--w-main);
+  line-height: 1.3;
+  letter-spacing: 0.04em;
+  color: var(--rose);
+}
+
+.reg-row--angry .reg-helper {
+  color: #ff6a78;
+}
+
+.reg-row--happy .reg-helper {
+  color: #efe4e6;
+}
+
+/* Segmented Team Size (1 / 2 / 3) */
+.reg-segmented {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.reg-seg-btn {
+  appearance: none;
+  cursor: pointer;
+  padding: 0.58rem 0.5rem;
+  border-radius: 12px;
+  border: 1px solid var(--wine);
+  background-color: rgba(12, 8, 10, 0.9);
+  color: var(--rose);
+  font-family: var(--f-main);
+  font-size: 1.12rem;
+  font-weight: var(--w-main);
+  line-height: 1.1;
+  transition:
+    border-color 200ms ease,
+    background-color 200ms ease,
+    color 200ms ease,
+    box-shadow 200ms ease,
+    transform 180ms ease;
+}
+
+.reg-seg-btn:hover {
+  border-color: var(--rose);
+  color: var(--text);
+}
+
+.reg-seg-btn.is-selected {
+  border-color: var(--rose);
+  background: linear-gradient(155deg, rgba(161, 15, 31, 0.58), rgba(59, 16, 28, 0.85));
+  color: var(--text);
+  box-shadow: 0 0 16px rgba(244, 184, 96, 0.28), inset 0 1px 0 rgba(239, 228, 230, 0.22);
+}
+
+.reg-seg-btn:focus-visible,
+.reg-track-chip:focus-visible,
+.reg-edit-link:focus-visible {
+  outline: 2px solid var(--rose);
+  outline-offset: 2px;
+}
+
+/* Preferred Haunted Track (4 selectable chips) */
+.reg-track-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.reg-track-chip {
+  appearance: none;
+  cursor: pointer;
+  padding: 0.48rem 0.85rem;
+  border-radius: 9999px;
+  border: 1px solid var(--wine);
+  background-color: rgba(12, 8, 10, 0.9);
+  color: var(--rose);
+  font-family: var(--f-main);
+  font-size: 0.94rem;
+  font-weight: var(--w-main);
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  transition:
+    border-color 200ms ease,
+    background-color 200ms ease,
+    color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.reg-track-chip:hover {
+  border-color: var(--rose);
+  color: var(--text);
+}
+
+.reg-track-chip.is-selected {
+  border-color: var(--rose);
+  background: linear-gradient(145deg, rgba(161, 15, 31, 0.62), rgba(59, 16, 28, 0.88));
+  color: var(--text);
+  box-shadow: 0 0 16px rgba(244, 184, 96, 0.25), inset 0 1px 0 rgba(239, 228, 230, 0.22);
+}
+
+/* Mascot Slot on Right Side (~64-74px) */
+.reg-mascot {
+  position: relative;
+  inline-size: 68px;
+  block-size: 68px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.reg-mascot-img {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.reg-mascot-qmark {
+  position: absolute;
+  inset-block-start: -4px;
+  inset-inline-end: 2px;
+  font-family: var(--f-main);
+  font-size: 1.2rem;
+  line-height: 1;
+  color: #ffbe55;
+  text-shadow: 0 0 10px rgba(255, 184, 72, 0.85);
+  pointer-events: none;
+}
+
+.reg-mascot-sparkles {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  pointer-events: none;
+}
+
+.reg-mascot-sparkle {
+  position: absolute;
+  inline-size: 5px;
+  block-size: 5px;
+  margin: -2.5px 0 0 -2.5px;
+  border-radius: 50%;
+  background: #ffd36e;
+  box-shadow: 0 0 8px #ffae34;
+  opacity: 0;
+}
+
+/* Submit Row */
+.reg-submit-row {
+  padding-block-start: 0.4rem;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.btn.reg-submit--inactive {
+  opacity: 0.72;
+  filter: saturate(0.68) brightness(0.92);
+}
+
+/* Success Panel */
+.reg-success {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.15rem;
+  padding-block: 0.75rem;
+}
+
+.reg-success-pumpkins {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.reg-success-pumpkin {
+  inline-size: 58px;
+  block-size: 58px;
+  object-fit: contain;
+}
+
+.reg-success-heading {
+  font-size: clamp(2rem, 3.3vw, 2.85rem);
+}
+
+.reg-summary {
+  inline-size: 100%;
+  margin: 0;
+  padding: 1rem 1.2rem;
+  border-radius: 16px;
+  border: 1px solid var(--wine);
+  background: rgba(12, 8, 10, 0.84);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem 1.25rem;
+  text-align: left;
+}
+
+.reg-summary-item dt {
+  font-family: var(--f-main);
+  font-size: 0.86rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--rose);
+}
+
+.reg-summary-item dd {
+  margin: 0.18rem 0 0;
+  font-family: var(--f-main);
+  font-size: 1.05rem;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.reg-success-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.reg-success-note {
+  margin: 0;
+  font-family: var(--f-main);
+  font-size: 0.94rem;
+  letter-spacing: 0.04em;
+  color: var(--rose);
+}
+
+.reg-edit-link {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0.25rem 0.5rem;
+  cursor: pointer;
+  font-family: var(--f-main);
+  font-size: 0.96rem;
+  letter-spacing: 0.06em;
+  color: var(--rose);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  transition: color 180ms ease;
+}
+
+.reg-edit-link:hover {
+  color: var(--text);
+}
+
+/* Tablet Layout <= 1024px: Stacks Vertically */
+@media (max-width: 1024px) {
+  .registration {
+    --reg-overlap-vh: 14;
+    padding-inline: clamp(1.25rem, 3.5vw, 2.5rem);
+  }
+
+  .reg-container {
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+  }
+
+  .reg-video-col {
+    align-items: center;
+  }
+
+  .reg-video-stage {
+    justify-content: center;
+    max-inline-size: 360px;
+  }
+
+  .reg-video {
+    block-size: min(56vh, 480px);
+    object-position: center;
+  }
+}
+
+/* Mobile Layout <= 640px (verified at 390px and down to 320px) */
+@media (max-width: 640px) {
+  .registration {
+    --reg-overlap-vh: 8;
+    padding-inline: 1rem;
+    padding-block-end: 3.5rem;
+  }
+
+  .reg-card {
+    padding: 1.25rem 1rem;
+    border-radius: 20px;
+  }
+
+  .reg-row {
+    grid-template-columns: minmax(0, 1fr) 56px;
+    gap: 0.55rem;
+  }
+
+  .reg-mascot {
+    inline-size: 56px;
+    block-size: 56px;
+  }
+
+  .reg-submit-row {
+    justify-content: center;
+  }
+
+  .reg-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .reg-video {
+    block-size: min(46vh, 380px);
+  }
+}
+
+@media (forced-colors: active) {
+  .reg-card,
+  .reg-input,
+  .reg-seg-btn,
+  .reg-track-chip,
+  .reg-summary {
+    background: Canvas;
+    color: CanvasText;
+    border: 2px solid CanvasText;
+    box-shadow: none;
+  }
+
+  .reg-heading {
+    text-shadow: none;
+  }
+}

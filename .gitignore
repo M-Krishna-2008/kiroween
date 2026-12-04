@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# Build output & caches
+dist/
+*.tsbuildinfo
+
+# Environment variables & local secrets
+.env
+.env.*
+
+# Editor & OS files
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*
+
+# Note: Keep .kiro/ tracked in git (not ignored)
+!.kiro/

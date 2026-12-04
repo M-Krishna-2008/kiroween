@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "typecheck-on-save",
+      "description": "After a .ts or .tsx file under src/ is saved, ask the agent to run `npx tsc --noEmit` and summarise any errors.",
+      "trigger": "PostFileSave",
+      "matcher": "(^|[\\\\/])src[\\\\/].*\\.(ts|tsx)$",
+      "action": {
+        "type": "agent",
+        "prompt": "A TypeScript file under src/ was saved. Run `npx tsc --noEmit` from the repo root, once, after the last edit in this turn (skip it if you already ran it after your last edit). If it passes, reply with one line. If it fails, summarise the errors grouped by file as path:line, error code and a short message, say which ones come from the file that was just saved, and suggest the smallest fix for each group. Do not edit files in response to this hook."
+      }
+    }
+  ]
+}

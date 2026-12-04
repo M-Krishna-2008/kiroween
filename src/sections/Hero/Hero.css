@@ -1,0 +1,691 @@
+/* Hero Section Layout & Layer Stack */
+.hero {
+  position: relative;
+  inline-size: 100%;
+  min-block-size: 100dvh;
+  block-size: 100dvh;
+  overflow: clip;
+  background-color: var(--void);
+  display: grid;
+  grid-template-rows: 1fr;
+  --cursor-x: 50%;
+  --cursor-y: 50%;
+
+  /* Wordmark tuning constants (Needleteeth Regular: condensed ~2.55em width, negative sidebearings) */
+  --brand-hero-tracking: 0.06em;
+  --brand-hero-size: clamp(5.2rem, 14vw, 11.2rem);
+  --brand-hero-size-tablet: clamp(4.6rem, 12vw, 9.2rem);
+  --brand-hero-size-mobile: clamp(4.2rem, 19.5vw, 6.2rem);
+
+  /* Body & UI typography constants (Metal Mania: single 400 weight, petite-cap forms, 1.24em line box) */
+  --hero-eyebrow-size: clamp(0.9rem, 1.15vw, 1.02rem);
+  --hero-eyebrow-tracking: 0.22em;
+  --hero-tagline-size: clamp(1.0625rem, 1.38vw, 1.24rem);
+  --hero-tagline-line: 1.56;
+  --hero-tagline-tracking: 0.025em;
+  --hero-chip-size: 0.9375rem;
+  --hero-chip-tracking: 0.055em;
+  --hero-loader-size: 0.95rem;
+  --hero-loader-tracking: 0.1em;
+}
+
+/* ============================================================================
+   Background Multi-Plane Scene Camera Stack
+   ============================================================================ */
+.scene-camera {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  isolation: isolate;
+  pointer-events: none;
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+.scene-layer {
+  position: absolute;
+  inset: 0;
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+
+.scene-img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+}
+
+/* 1. sky-moon opening close-up layer */
+.scene-layer--sky-moon {
+  z-index: 1;
+}
+
+/* 2. scene-main SKY layer (top ~65% with generous soft edge below horizon) */
+.scene-layer--sky {
+  z-index: 2;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 60%,
+    rgba(0, 0, 0, 0.72) 66%,
+    transparent 76%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 60%,
+    rgba(0, 0, 0, 0.72) 66%,
+    transparent 76%
+  );
+}
+
+/* 3. scene-main GROUND layer (bottom ~55% with soft gradient blend over sky) */
+.scene-layer--ground {
+  z-index: 3;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 44%,
+    rgba(0, 0, 0, 0.45) 51%,
+    rgba(0, 0, 0, 0.9) 58%,
+    #000 64%,
+    #000 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 44%,
+    rgba(0, 0, 0, 0.45) 51%,
+    rgba(0, 0, 0, 0.9) 58%,
+    #000 64%,
+    #000 100%
+  );
+}
+
+/* 4. hero-master finale layer (bats, ghosts & cobwebs) */
+.scene-layer--hero-master {
+  z-index: 4;
+  opacity: 0;
+}
+
+/* Moon glow pulse anchored at 49% x, 30% y */
+.hero-moon-glow {
+  position: absolute;
+  inset-inline-start: 49%;
+  inset-block-start: 30%;
+  inline-size: min(52vw, 560px);
+  block-size: min(52vw, 560px);
+  transform: translate3d(-50%, -50%, 0);
+  border-radius: 50%;
+  z-index: 4;
+  pointer-events: none;
+  background: radial-gradient(
+    circle,
+    rgba(239, 228, 230, 0.22) 0%,
+    rgba(224, 24, 45, 0.16) 42%,
+    transparent 72%
+  );
+  mix-blend-mode: screen;
+  opacity: 0.45;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-moon-glow {
+    animation: heroMoonPulse 5.4s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes heroMoonPulse {
+  0% {
+    opacity: 0.34;
+    transform: translate3d(-50%, -50%, 0) scale(0.95);
+  }
+  100% {
+    opacity: 0.68;
+    transform: translate3d(-50%, -50%, 0) scale(1.07);
+  }
+}
+
+/* Inline SVG Bat Flock inside .scene-camera (crosses the moon during Phases 1 & 2) */
+.hero-bat-flock {
+  position: absolute;
+  inset-inline-start: 49%;
+  inset-block-start: 30%;
+  inline-size: 0;
+  block-size: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.hero-bat {
+  position: absolute;
+  inset: 0;
+  color: #12090d;
+  opacity: 0;
+}
+
+.hero-bat-svg {
+  display: block;
+  overflow: visible;
+  transform: translate3d(-50%, -50%, 0);
+}
+
+.hero-bat-wing {
+  transform-box: fill-box;
+}
+
+.hero-bat-wing--left {
+  transform-origin: 100% 55%;
+}
+
+.hero-bat-wing--right {
+  transform-origin: 0% 55%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-bat-wing--left {
+    animation: batFlapLeft var(--flap-duration, 300ms) ease-in-out infinite alternate;
+  }
+
+  .hero-bat-wing--right {
+    animation: batFlapRight var(--flap-duration, 300ms) ease-in-out infinite alternate;
+  }
+}
+
+@keyframes batFlapLeft {
+  0% {
+    transform: rotate(-16deg) scaleY(0.92);
+  }
+  100% {
+    transform: rotate(22deg) scaleY(0.68);
+  }
+}
+
+@keyframes batFlapRight {
+  0% {
+    transform: rotate(16deg) scaleY(0.92);
+  }
+  100% {
+    transform: rotate(-22deg) scaleY(0.68);
+  }
+}
+
+/* 5. Drifting fog, vignette & wine color-grade overlay inside .scene-camera */
+.scene-atmosphere {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  overflow: clip;
+}
+
+.hero-color-grade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    175deg var(--in-oklab),
+    rgba(59, 16, 28, 0.52) 0%,
+    rgba(116, 28, 50, 0.34) 48%,
+    rgba(59, 16, 28, 0.62) 100%
+  );
+  mix-blend-mode: soft-light;
+}
+
+.hero-color-grade-multiply {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 95% 80% at 50% 35%,
+    rgba(116, 28, 50, 0.16) 0%,
+    rgba(59, 16, 28, 0.42) 70%,
+    rgba(9, 9, 9, 0.62) 100%
+  );
+  mix-blend-mode: multiply;
+}
+
+.hero-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      ellipse 78% 70% at 52% 48%,
+      transparent 28%,
+      rgba(25, 18, 22, 0.42) 68%,
+      rgba(9, 9, 9, 0.88) 100%
+    ),
+    linear-gradient(
+      to bottom,
+      rgba(9, 9, 9, 0.68) 0%,
+      transparent 18%,
+      transparent 78%,
+      rgba(9, 9, 9, 0.72) 100%
+    );
+}
+
+.hero-fog-drift {
+  position: absolute;
+  inset-inline: -25%;
+  inset-block-end: -6%;
+  block-size: 46%;
+  opacity: 0.44;
+  background:
+    radial-gradient(
+      ellipse 36% 62% at 24% 68%,
+      rgba(239, 228, 230, 0.13) 0%,
+      rgba(194, 163, 167, 0.06) 45%,
+      transparent 74%
+    ),
+    radial-gradient(
+      ellipse 42% 58% at 72% 76%,
+      rgba(194, 163, 167, 0.12) 0%,
+      rgba(116, 28, 50, 0.09) 46%,
+      transparent 76%
+    );
+  filter: blur(18px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-fog-drift--slow {
+    animation: heroFogDriftA 26s ease-in-out infinite alternate;
+  }
+
+  .hero-fog-drift--alt {
+    opacity: 0.34;
+    animation: heroFogDriftB 34s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes heroFogDriftA {
+  0% {
+    transform: translate3d(-4%, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(5%, -2%, 0) scale(1.06);
+  }
+}
+
+@keyframes heroFogDriftB {
+  0% {
+    transform: translate3d(5%, 1%, 0) scale(1.04);
+  }
+  100% {
+    transform: translate3d(-5%, -2%, 0) scale(0.98);
+  }
+}
+
+/* 6. foreground-fog layer inside .scene-camera (moves fastest: 1.35x parallax) */
+.hero-foreground-fog {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.hero-foreground-fog-img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    transparent 60%,
+    rgba(0, 0, 0, 0.35) 70%,
+    rgba(0, 0, 0, 0.88) 81%,
+    #000 90%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    transparent 60%,
+    rgba(0, 0, 0, 0.35) 70%,
+    rgba(0, 0, 0, 0.88) 81%,
+    #000 90%
+  );
+}
+
+/* Black fade-in / skip-dissolve veil */
+.hero-fade-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  background-color: var(--void);
+  pointer-events: none;
+  will-change: opacity;
+}
+
+/* Optional pointer-fine flashlight overlay */
+.hero-flashlight {
+  display: none;
+}
+
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .hero-flashlight {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background: radial-gradient(
+      340px circle at var(--cursor-x) var(--cursor-y),
+      rgba(224, 24, 45, 0.12) 0%,
+      rgba(194, 163, 167, 0.06) 34%,
+      transparent 72%
+    );
+    mix-blend-mode: screen;
+  }
+}
+
+/* Transparent R3F Canvas */
+.hero-canvas-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.hero-canvas-layer--interactive {
+  pointer-events: auto;
+}
+
+.hero-canvas-layer canvas {
+  inline-size: 100% !important;
+  block-size: 100% !important;
+}
+
+/* Hero content stage & glass card */
+.hero-stage {
+  position: relative;
+  z-index: 5;
+  grid-row: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-inline: clamp(1rem, 4.5vw, 5rem);
+  padding-block: calc(84px + clamp(1.25rem, 3vh, 2.5rem)) clamp(3.5rem, 8vh, 6rem);
+  pointer-events: none;
+}
+
+.hero-card {
+  pointer-events: auto;
+  position: relative;
+  inline-size: min(840px, 68vw);
+  max-inline-size: 100%;
+  padding: clamp(1.75rem, 3.6vw, 3.25rem) clamp(1.5rem, 4vw, 3.5rem);
+  border-radius: 26px;
+  background: linear-gradient(
+    155deg var(--in-oklab),
+    rgba(25, 18, 22, 0.82) 0%,
+    rgba(25, 18, 22, 0.72) 55%,
+    rgba(59, 16, 28, 0.76) 100%
+  );
+  border: 1px solid rgba(116, 28, 50, 0.88);
+  backdrop-filter: blur(18px) saturate(1.12);
+  -webkit-backdrop-filter: blur(18px) saturate(1.12);
+  box-shadow:
+    inset 0 1px 0 rgba(224, 24, 45, 0.36),
+    inset 0 0 28px rgba(116, 28, 50, 0.24),
+    0 24px 60px rgba(9, 9, 9, 0.76),
+    0 0 42px rgba(224, 24, 45, 0.16);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(0.85rem, 1.8vh, 1.35rem);
+}
+
+.hero-card::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(224, 24, 45, 0.55) 0%,
+    rgba(116, 28, 50, 0.3) 38%,
+    rgba(194, 163, 167, 0.14) 70%,
+    rgba(224, 24, 45, 0.35) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.hero-eyebrow {
+  margin: 0;
+  font-family: var(--f-main);
+  font-size: var(--hero-eyebrow-size);
+  font-weight: var(--w-main);
+  line-height: 1.3;
+  letter-spacing: var(--hero-eyebrow-tracking);
+  text-transform: uppercase;
+  color: var(--rose);
+}
+
+.hero-title {
+  margin: 0;
+  font-size: var(--brand-hero-size);
+  line-height: 1;
+  letter-spacing: var(--brand-hero-tracking);
+  color: var(--text);
+  display: inline-flex;
+  flex-wrap: nowrap;
+  text-shadow:
+    0 2px 14px rgba(9, 9, 9, 0.85),
+    0 0 26px rgba(224, 24, 45, 0.52),
+    0 0 58px rgba(161, 15, 31, 0.38);
+}
+
+.hero-title-char {
+  display: inline-block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-title--flicker {
+    animation: heroTitleFlicker 7s ease-in-out infinite;
+  }
+}
+
+@keyframes heroTitleFlicker {
+  0%, 100% {
+    opacity: 1;
+    text-shadow:
+      0 2px 14px rgba(9, 9, 9, 0.85),
+      0 0 26px rgba(224, 24, 45, 0.52),
+      0 0 58px rgba(161, 15, 31, 0.38);
+  }
+  42% {
+    opacity: 0.96;
+    text-shadow:
+      0 2px 14px rgba(9, 9, 9, 0.85),
+      0 0 20px rgba(224, 24, 45, 0.4),
+      0 0 44px rgba(161, 15, 31, 0.28);
+  }
+  58% {
+    opacity: 1;
+    text-shadow:
+      0 2px 14px rgba(9, 9, 9, 0.85),
+      0 0 34px rgba(224, 24, 45, 0.68),
+      0 0 72px rgba(161, 15, 31, 0.48);
+  }
+  76% {
+    opacity: 0.94;
+    text-shadow:
+      0 2px 14px rgba(9, 9, 9, 0.85),
+      0 0 22px rgba(224, 24, 45, 0.44),
+      0 0 48px rgba(161, 15, 31, 0.3);
+  }
+}
+
+.hero-tagline {
+  margin: 0;
+  max-inline-size: 52ch;
+  font-family: var(--f-main);
+  font-size: var(--hero-tagline-size);
+  font-weight: var(--w-main);
+  line-height: var(--hero-tagline-line);
+  letter-spacing: var(--hero-tagline-tracking);
+  color: var(--text);
+}
+
+.hero-chips {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.hero-chip {
+  padding: 0.42rem 0.92rem;
+  border-radius: 9999px;
+  font-family: var(--f-main);
+  font-size: var(--hero-chip-size);
+  font-weight: var(--w-main);
+  line-height: 1.25;
+  letter-spacing: var(--hero-chip-tracking);
+  color: var(--text);
+  background: rgba(59, 16, 28, 0.66);
+  border: 1px solid rgba(116, 28, 50, 0.92);
+  box-shadow: inset 0 1px 0 rgba(239, 228, 230, 0.14);
+}
+
+.hero-cta-wrap {
+  padding-block-start: 0.25rem;
+}
+
+/* Skip intro button (bottom right during intro) */
+.btn.hero-skip-btn {
+  position: absolute;
+  inset-block-end: clamp(1rem, 3vh, 1.75rem);
+  inset-inline-end: clamp(1rem, 3.2vw, 2.25rem);
+  z-index: 25;
+}
+
+.btn.hero-skip-btn--hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Minimal placeholder loader / hero-master poster overlay */
+.hero-poster {
+  position: absolute;
+  inset: 0;
+  z-index: 90;
+  background-color: var(--void);
+  display: grid;
+  place-items: end center;
+  transition: opacity 420ms ease, visibility 420ms ease;
+}
+
+.hero-poster--hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.hero-poster-img {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+  filter: brightness(0.65);
+}
+
+.hero-poster-grade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(59, 16, 28, 0.45),
+    rgba(9, 9, 9, 0.8)
+  );
+}
+
+.hero-loader-pill {
+  position: relative;
+  z-index: 1;
+  margin-block-end: clamp(2rem, 6vh, 3.5rem);
+  padding: 0.65rem 1.35rem;
+  border-radius: 9999px;
+  background: rgba(25, 18, 22, 0.85);
+  border: 1px solid var(--wine);
+  color: var(--text);
+  font-family: var(--f-main);
+  font-size: var(--hero-loader-size);
+  font-weight: var(--w-main);
+  line-height: 1.25;
+  letter-spacing: var(--hero-loader-tracking);
+  text-transform: uppercase;
+  box-shadow: 0 0 24px rgba(224, 24, 45, 0.3);
+}
+
+/* Tablet fallback (max-width: 1024px) */
+@media (max-width: 1024px) {
+  .hero-stage {
+    padding-inline: clamp(1rem, 3.5vw, 2.5rem);
+  }
+
+  .hero-card {
+    inline-size: min(680px, 74vw);
+    padding: clamp(1.45rem, 3vw, 2.25rem);
+  }
+
+  .hero-title {
+    font-size: var(--brand-hero-size-tablet);
+  }
+}
+
+/* Mobile fallback (max-width: 640px) */
+@media (max-width: 640px) {
+  .hero-stage {
+    align-items: flex-start;
+    justify-content: center;
+    padding-inline: 1rem;
+    padding-block-start: calc(68px + clamp(1.25rem, 3.5vh, 2rem));
+    padding-block-end: clamp(7.5rem, 22vh, 10rem);
+  }
+
+  .hero-card {
+    inline-size: 100%;
+    padding: 1.35rem 1.2rem;
+    border-radius: 20px;
+    align-items: center;
+    text-align: center;
+    gap: 0.75rem;
+  }
+
+  .hero-title {
+    font-size: var(--brand-hero-size-mobile);
+    justify-content: center;
+  }
+
+  .hero-chips {
+    justify-content: center;
+  }
+}
+
+/* Forced colors support */
+@media (forced-colors: active) {
+  .hero-card,
+  .hero-chip {
+    background: Canvas;
+    color: CanvasText;
+    border: 2px solid CanvasText;
+    box-shadow: none;
+  }
+
+  .hero-title {
+    text-shadow: none;
+  }
+}

@@ -1,0 +1,131 @@
+@font-face {
+  font-family: 'Kiroween Display';
+  src:
+    url('/fonts/kiroween-display.woff2') format('woff2'),
+    url('/fonts/kiroween-display.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Kiroween Text';
+  src:
+    url('/fonts/kiroween-text-400.woff2') format('woff2'),
+    url('/fonts/kiroween-text-400.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+
+  --void: #090909;
+  --ink: #191216;
+  --oxblood: #3B101C;
+  --wine: #741C32;
+  --rose: #C2A3A7;
+  --blood: #A10F1F;
+  --blood-glow: #E0182D;
+  --text: #EFE4E6;
+
+  --f-main: 'Kiroween Text', system-ui, sans-serif;
+  --f-brand: 'Kiroween Display', 'Kiroween Text', Georgia, serif;
+  --w-main: 400;
+
+  --coffin-clip: polygon(20.6% 0.3%, 79.3% 0.3%, 99.85% 21.9%, 72.8% 99.7%, 27.8% 99.7%, 0.15% 21.9%);
+
+  --in-oklab: ;
+}
+
+@supports (background: linear-gradient(in oklab, white, black)) {
+  :root {
+    --in-oklab: in oklab;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--void);
+  color: var(--text);
+  font-family: var(--f-main);
+  font-weight: var(--w-main);
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+  scroll-behavior: auto;
+}
+
+body {
+  margin: 0;
+  min-block-size: 100dvh;
+  background-color: var(--void);
+  color: var(--text);
+  font-family: var(--f-main);
+  font-weight: var(--w-main);
+  line-height: 1.58;
+  overflow-x: clip;
+}
+
+img,
+picture,
+canvas,
+svg {
+  display: block;
+}
+
+a {
+  color: inherit;
+}
+
+.wordmark {
+  font-family: var(--f-brand);
+  font-weight: 400;
+}
+
+:where(a:any-link, button, [tabindex]):focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 3px;
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link {
+  position: fixed;
+  inset-block-start: 0.75rem;
+  inset-inline-start: 0.75rem;
+  z-index: 200;
+  padding: 0.6rem 1rem;
+  border-radius: 9999px;
+  background-color: var(--ink);
+  color: var(--text);
+  border: 1px solid var(--wine);
+  text-decoration: none;
+  font-family: var(--f-main);
+  font-size: 0.9375rem;
+  font-weight: var(--w-main);
+  letter-spacing: 0.04em;
+  line-height: 1.25;
+}

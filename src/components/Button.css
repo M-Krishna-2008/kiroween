@@ -1,0 +1,146 @@
+/* Glossy Skull & Cat Banner 3-Slice Button */
+.btn {
+  --h: 76px;
+  --capL: calc(var(--h) * 1.061);
+  --capR: calc(var(--h) * 0.756);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: var(--h);
+  min-width: calc(var(--h) * 2.9);
+  /* Metal Mania has tall ascent (965 vs -303 descent); top padding centers visually in pill */
+  padding: calc(var(--h) * 0.285) calc(var(--h) * 0.70) calc(var(--h) * 0.037) calc(var(--h) * 0.80);
+  border: 0;
+  background: none;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  color: var(--text);
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 250ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 250ms ease,
+    opacity 250ms ease;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  box-sizing: border-box;
+  pointer-events: none;
+  border: 0 solid transparent;
+  border-width: 0 var(--capR) 0 var(--capL);
+  border-image: url('/img/button-frame.webp') 0 21.35% 0 29.96% fill /
+    0 var(--capR) 0 var(--capL) stretch;
+}
+
+.btn--sm {
+  --h: 56px;
+  padding: calc(var(--h) * 0.295) calc(var(--h) * 0.70) calc(var(--h) * 0.027) calc(var(--h) * 0.80);
+}
+
+.btn--md {
+  --h: 76px;
+}
+
+.btn--lg {
+  --h: 104px;
+}
+
+@media (max-width: 640px) {
+  .btn--lg {
+    --h: 84px;
+  }
+}
+
+.btn-label {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.4em;
+  line-height: 1.08;
+}
+
+.btn--md .btn-label,
+.btn--lg .btn-label {
+  font-family: var(--f-main);
+  font-weight: var(--w-main);
+  font-size: calc(var(--h) * 0.24);
+  letter-spacing: 0.03em;
+  color: var(--text);
+  text-shadow: 0 0 12px var(--blood-glow);
+}
+
+.btn--sm .btn-label {
+  font-family: var(--f-main);
+  font-weight: var(--w-main);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: calc(var(--h) * 0.22);
+  color: var(--text);
+  text-shadow: 0 0 10px rgba(224, 24, 45, 0.55);
+}
+
+.btn:not(:disabled, [aria-disabled='true']):hover {
+  filter: brightness(1.15) drop-shadow(0 0 18px rgba(224, 24, 45, 0.55));
+}
+
+.btn:not(:disabled, [aria-disabled='true']):active {
+  filter: brightness(0.92);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .btn:not(:disabled, [aria-disabled='true']):hover {
+    transform: translateY(-3px) scale(1.04);
+  }
+
+  .btn:not(:disabled, [aria-disabled='true']):active {
+    transform: translateY(1px) scale(0.99);
+  }
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--rose);
+  outline-offset: 4px;
+}
+
+.btn:disabled,
+.btn[aria-disabled='true'] {
+  filter: grayscale(0.7);
+  opacity: 0.6;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+@media (forced-colors: active) {
+  .btn {
+    border: 2px solid ButtonText;
+    padding: 0 calc(var(--h) * 0.35);
+    background: ButtonFace;
+    color: ButtonText;
+  }
+
+  .btn::before {
+    display: none;
+  }
+
+  .btn-label {
+    color: ButtonText;
+    text-shadow: none;
+  }
+
+  .btn:focus-visible {
+    outline: 3px solid Highlight;
+  }
+}

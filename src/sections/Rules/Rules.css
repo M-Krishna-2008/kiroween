@@ -1,0 +1,779 @@
+/* ============================================================================
+   RULES SECTION — Dark Graveyard Atmosphere & 3D Coffin Flip Cards
+   ============================================================================ */
+
+.rules {
+  --rules-overlap-vh: 14;
+  --rules-heading-size: clamp(2.4rem, 4.4vw, 4.1rem);
+  --rules-sub-size: clamp(1.08rem, 1.45vw, 1.32rem);
+  --rules-note-size: 0.96rem;
+  --coffin-card-w: min(26vw, calc(76vh * 0.568));
+
+  position: relative;
+  z-index: 3;
+  inline-size: 100%;
+  min-block-size: 100dvh;
+  margin-block-start: calc(var(--rules-overlap-vh) * -1vh);
+  padding-block: calc(var(--rules-overlap-vh) * 1vh + clamp(2.25rem, 5vh, 4rem))
+    clamp(4.5rem, 8vh, 6.5rem);
+  padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+  background-color: #000000;
+  overflow: clip;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Seamless #000000 bridge fading over Registration seam with zero hard edge */
+.rules-top-seam {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  block-size: calc(var(--rules-overlap-vh) * 1.4vh);
+  background: linear-gradient(to bottom, #000000 18%, rgba(0, 0, 0, 0) 100%);
+  pointer-events: none;
+  z-index: 4;
+}
+
+/* Graveyard & Atmospheric Overlays */
+.rules-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+  background-color: #000000;
+}
+
+.rules-graveyard {
+  position: absolute;
+  inset: 0;
+  transform-origin: center 55%;
+}
+
+.rules-graveyard-img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: center 62%;
+  filter: grayscale(0.45) contrast(1.28) brightness(0.46);
+}
+
+.rules-graveyard-grade {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 74% 66% at 50% 56%, rgba(9, 9, 9, 0.25) 0%, #000000 84%),
+    linear-gradient(
+      to bottom,
+      #000000 0%,
+      rgba(59, 16, 28, 0.45) 45%,
+      rgba(9, 9, 9, 0.92) 92%,
+      #000000 100%
+    );
+}
+
+.rules-moon-glow {
+  position: absolute;
+  inset-inline-start: 50%;
+  inset-block-start: 36%;
+  inline-size: min(72vw, 760px);
+  block-size: min(56vh, 520px);
+  transform: translate3d(-50%, -50%, 0);
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(224, 24, 45, 0.28) 0%,
+    rgba(161, 15, 31, 0.14) 44%,
+    transparent 74%
+  );
+  mix-blend-mode: screen;
+}
+
+.rules-fog {
+  position: absolute;
+  inset-inline: -16%;
+  pointer-events: none;
+}
+
+.rules-fog--back {
+  inset-block: 10% 35%;
+  background:
+    radial-gradient(56% 32% at 28% 58%, rgba(194, 163, 167, 0.12), transparent 72%),
+    radial-gradient(48% 28% at 74% 48%, rgba(116, 28, 50, 0.18), transparent 72%);
+}
+
+.rules-fog--mid {
+  inset-block: 30% 10%;
+  background:
+    radial-gradient(62% 30% at 62% 62%, rgba(239, 228, 230, 0.11), transparent 70%),
+    radial-gradient(50% 24% at 24% 72%, rgba(59, 16, 28, 0.22), transparent 74%);
+}
+
+.rules-fog--front {
+  inset-block-end: 0;
+  block-size: 46%;
+}
+
+.rules-fog-img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+  opacity: 0.55;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.65) 55%, #000 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.65) 55%, #000 100%);
+}
+
+.rules-ground-mist {
+  position: absolute;
+  inset-block-end: -2%;
+  inset-inline: 0;
+  block-size: 28%;
+  background: radial-gradient(
+    80% 90% at 50% 100%,
+    rgba(116, 28, 50, 0.34) 0%,
+    rgba(194, 163, 167, 0.08) 42%,
+    transparent 80%
+  );
+}
+
+.rules-corner-webs {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  block-size: 52%;
+  -webkit-mask-image:
+    radial-gradient(ellipse 38% 60% at 0% 0%, #000 20%, transparent 90%),
+    radial-gradient(ellipse 38% 60% at 100% 0%, #000 20%, transparent 90%);
+  mask-image:
+    radial-gradient(ellipse 38% 60% at 0% 0%, #000 20%, transparent 90%),
+    radial-gradient(ellipse 38% 60% at 100% 0%, #000 20%, transparent 90%);
+}
+
+.rules-webs-img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: center top;
+  opacity: 0.72;
+}
+
+.rules-lightning-flash {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 90% 75% at 50% 24%,
+    rgba(255, 224, 224, 0.75) 0%,
+    rgba(224, 24, 45, 0.35) 52%,
+    transparent 92%
+  );
+  mix-blend-mode: screen;
+}
+
+.rules-flip-flash {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: radial-gradient(
+    ellipse 85% 75% at 50% 54%,
+    rgba(224, 24, 45, 0.85) 0%,
+    rgba(161, 15, 31, 0.52) 55%,
+    rgba(224, 24, 45, 0.25) 100%
+  );
+  mix-blend-mode: screen;
+}
+
+.rules-flip-vignette {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: radial-gradient(
+    ellipse 64% 62% at 50% 54%,
+    transparent 35%,
+    rgba(0, 0, 0, 0.92) 95%
+  );
+}
+
+/* Single shared 2D particle canvas */
+.rules-particles-canvas {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  pointer-events: none;
+  z-index: 6;
+}
+
+/* Inner Section Stage */
+.rules-inner {
+  position: relative;
+  z-index: 5;
+  inline-size: 100%;
+  max-inline-size: 1500px;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(1.35rem, 2.8vh, 2.25rem);
+}
+
+.rules-header {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.rules-heading {
+  margin: 0;
+  font-family: var(--f-main);
+  font-size: var(--rules-heading-size);
+  font-weight: var(--w-main);
+  line-height: 1.05;
+  letter-spacing: 0.03em;
+  color: var(--text);
+  text-shadow:
+    0 2px 14px rgba(0, 0, 0, 0.95),
+    0 0 28px rgba(224, 24, 45, 0.45);
+}
+
+.rules-sub {
+  margin: 0;
+  font-family: var(--f-main);
+  font-size: var(--rules-sub-size);
+  font-weight: var(--w-main);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--rose);
+}
+
+.rules-note {
+  margin: 0.15rem 0 0;
+  font-family: var(--f-main);
+  font-size: var(--rules-note-size);
+  font-weight: var(--w-main);
+  letter-spacing: 0.04em;
+  color: rgba(194, 163, 167, 0.85);
+}
+
+.rules-note-link {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  transition: color 180ms ease;
+}
+
+.rules-note-link:hover {
+  color: var(--blood-glow);
+}
+
+/* ============================================================================
+   3D Coffin Card Deck (Side-by-side Desktop Crypt Stagger)
+   ============================================================================ */
+.rules-deck {
+  inline-size: 100%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: clamp(1.25rem, 3vw, 3.25rem);
+  padding-block: 0.75rem 1.75rem;
+}
+
+.coffin-entrance {
+  position: relative;
+  flex: 0 0 auto;
+}
+
+/* Resting crypt silhouette offsets: outer coffins slightly lower & angled, center high */
+.coffin-rest--0 {
+  transform: translateY(20px) rotateZ(-3deg);
+}
+
+.coffin-rest--1 {
+  transform: translateY(-10px) rotateZ(0deg);
+}
+
+.coffin-rest--2 {
+  transform: translateY(20px) rotateZ(3deg);
+}
+
+.coffin-float {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .coffin-float--0 {
+    animation: coffinBreathe 5.4s ease-in-out infinite alternate;
+  }
+  .coffin-float--1 {
+    animation: coffinBreathe 6.2s ease-in-out -1.8s infinite alternate;
+  }
+  .coffin-float--2 {
+    animation: coffinBreathe 6.9s ease-in-out -3.4s infinite alternate;
+  }
+
+  .coffin-float:hover,
+  .coffin-float.is-static {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes coffinBreathe {
+  from {
+    transform: translate3d(0, -6px, 0);
+  }
+  to {
+    transform: translate3d(0, 6px, 0);
+  }
+}
+
+/* Dynamic Blurred Crypt Ground Shadow underneath each coffin */
+.coffin-shadow {
+  position: absolute;
+  inset-block-end: -20px;
+  inset-inline-start: 50%;
+  inline-size: 68%;
+  block-size: 26px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(224, 24, 45, 0.45) 0%,
+    rgba(116, 28, 50, 0.25) 45%,
+    rgba(0, 0, 0, 0.85) 85%,
+    transparent 100%
+  );
+  filter: blur(12px);
+  opacity: 0.62;
+  pointer-events: none;
+}
+
+/* 3D Scene Container (required explicit perspective: 1600px) */
+.coffin-scene {
+  perspective: 1600px;
+}
+
+.coffin-btn {
+  position: relative;
+  appearance: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+  display: block;
+  inline-size: var(--coffin-card-w);
+  aspect-ratio: 846 / 1489;
+  color: inherit;
+  transform-style: preserve-3d;
+  --mx: 50%;
+  --my: 40%;
+}
+
+.coffin-btn:focus-visible {
+  outline: none;
+  filter: drop-shadow(0 0 10px #efe4e6) drop-shadow(0 0 24px #e0182d);
+}
+
+.coffin-btn.is-flipped {
+  z-index: 20;
+}
+
+/* Ground red aura blooming on pointer hover */
+.coffin-ground-glow {
+  position: absolute;
+  inset: -6%;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 62% 72% at 50% 56%,
+    rgba(224, 24, 45, 0.26) 0%,
+    rgba(161, 15, 31, 0.12) 48%,
+    transparent 76%
+  );
+  opacity: 0;
+  filter: blur(22px);
+  transition: opacity 280ms ease;
+}
+
+.coffin-btn.is-hovered .coffin-ground-glow,
+.coffin-btn.is-flipped .coffin-ground-glow {
+  opacity: 1;
+}
+
+.coffin-tilt,
+.coffin-dim {
+  inline-size: 100%;
+  block-size: 100%;
+  transform-style: preserve-3d;
+}
+
+.coffin-card {
+  position: relative;
+  inline-size: 100%;
+  block-size: 100%;
+  transform-style: preserve-3d;
+}
+
+/* Card Faces */
+.coffin-face {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* FRONT FACE */
+.coffin-face--front {
+  transform: rotateY(0deg);
+}
+
+.coffin-front-img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: contain;
+  user-select: none;
+  pointer-events: none;
+  filter: drop-shadow(0 20px 36px rgba(0, 0, 0, 0.9));
+}
+
+.coffin-front-specular,
+.coffin-front-rim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  clip-path: var(--coffin-clip);
+  -webkit-clip-path: var(--coffin-clip);
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+
+.coffin-front-specular {
+  background: radial-gradient(
+    240px circle at var(--mx) var(--my),
+    rgba(239, 228, 230, 0.22) 0%,
+    rgba(224, 24, 45, 0.08) 42%,
+    transparent 74%
+  );
+  mix-blend-mode: screen;
+}
+
+.coffin-front-rim {
+  background: radial-gradient(
+    circle at var(--mx) var(--my),
+    transparent 52%,
+    rgba(224, 24, 45, 0.34) 88%,
+    rgba(224, 24, 45, 0.55) 100%
+  );
+}
+
+.coffin-btn.is-hovered .coffin-front-specular,
+.coffin-btn.is-hovered .coffin-front-rim {
+  opacity: 1;
+}
+
+.coffin-front-badge {
+  position: absolute;
+  inset-inline: 20%;
+  inset-block-end: 7.5%;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+  padding: 0.32rem 0.65rem;
+  border-radius: 9999px;
+  background: rgba(12, 6, 9, 0.84);
+  border: 1px solid rgba(116, 28, 50, 0.85);
+  box-shadow:
+    0 6px 18px rgba(0, 0, 0, 0.85),
+    0 0 16px rgba(224, 24, 45, 0.28);
+  pointer-events: none;
+}
+
+.coffin-front-numeral {
+  font-family: var(--f-main);
+  font-size: 0.85rem;
+  line-height: 1;
+  letter-spacing: 0.22em;
+  color: var(--blood-glow);
+}
+
+.coffin-front-title {
+  font-family: var(--f-main);
+  font-size: clamp(1rem, 1.35vw, 1.25rem);
+  line-height: 1.08;
+  letter-spacing: 0.16em;
+  color: var(--text);
+  text-shadow: 0 0 12px rgba(224, 24, 45, 0.55);
+}
+
+/* BACK FACE: Exact Hexagon Clipped Silhouette matching Front */
+.coffin-face--back {
+  transform: rotateY(180deg);
+  clip-path: var(--coffin-clip);
+  -webkit-clip-path: var(--coffin-clip);
+  background:
+    radial-gradient(ellipse 92% 70% at 50% 24%, rgba(59, 16, 28, 0.92) 0%, #191216 58%, #0e090c 100%);
+  box-shadow: inset 0 0 42px rgba(0, 0, 0, 0.85);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Dark leather / wood grain noise overlay */
+.coffin-back-texture {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.28;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.28) 0px,
+      rgba(0, 0, 0, 0.28) 2px,
+      rgba(59, 16, 28, 0.12) 2px,
+      rgba(59, 16, 28, 0.12) 6px
+    ),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
+/* Exact hexagon perimeter + inset --wine inner border */
+.coffin-back-hex-frame {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.coffin-back-hex-outer {
+  fill: none;
+  stroke: #0c0407;
+  stroke-width: 14;
+}
+
+.coffin-back-hex-inner {
+  fill: none;
+  stroke: var(--wine);
+  stroke-width: 5;
+  filter: drop-shadow(0 0 8px rgba(224, 24, 45, 0.45));
+}
+
+/* Hexagon-Safe Back Text Content Area (respects tapered slopes at every height) */
+.coffin-back-content {
+  position: relative;
+  z-index: 2;
+  inline-size: 100%;
+  block-size: 100%;
+  padding: 9% 18% 8.5%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  text-align: left;
+  gap: 0.55rem;
+}
+
+.coffin-back-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.18rem;
+  flex-shrink: 0;
+}
+
+.coffin-back-icon {
+  inline-size: clamp(20px, 1.7vw, 26px);
+  block-size: clamp(20px, 1.7vw, 26px);
+  color: var(--rose);
+  filter: drop-shadow(0 0 8px rgba(224, 24, 45, 0.5));
+}
+
+.coffin-back-numeral {
+  font-family: var(--f-main);
+  font-size: clamp(1.35rem, 2vw, 1.85rem);
+  line-height: 1;
+  letter-spacing: 0.2em;
+  color: var(--blood-glow);
+  text-shadow: 0 0 18px rgba(224, 24, 45, 0.85);
+}
+
+.coffin-back-title {
+  margin: 0;
+  font-family: var(--f-main);
+  font-size: clamp(1.6rem, 2.25vw, 2.15rem);
+  font-weight: var(--w-main);
+  line-height: 1.02;
+  letter-spacing: 0.12em;
+  color: var(--text);
+  text-shadow:
+    0 2px 10px rgba(0, 0, 0, 0.9),
+    0 0 20px rgba(224, 24, 45, 0.72);
+}
+
+/* Engraved Rules List inside safest center band */
+.coffin-rules-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  inline-size: 100%;
+  max-inline-size: 96%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(0.45rem, 0.95vh, 0.72rem);
+}
+
+.coffin-rule-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.48rem;
+  font-family: var(--f-main);
+  font-size: max(16px, clamp(1rem, 1.06vw, 1.08rem));
+  font-weight: var(--w-main);
+  line-height: 1.32;
+  letter-spacing: 0.02em;
+  color: var(--text);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+}
+
+.coffin-rule-bullet {
+  color: var(--blood-glow);
+  flex-shrink: 0;
+  line-height: 1.25;
+}
+
+.coffin-rule-text {
+  position: relative;
+  display: inline-block;
+  padding-block-end: 0.22rem;
+}
+
+.coffin-rule-underline {
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-end: 0;
+  inline-size: 100%;
+  block-size: 1px;
+  background: linear-gradient(90deg, var(--blood-glow), rgba(116, 28, 50, 0.2));
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.coffin-rule-item.is-revealed .coffin-rule-underline {
+  transform: scaleX(1);
+}
+
+.coffin-back-counter {
+  margin: 0;
+  font-family: var(--f-main);
+  font-size: 0.95rem;
+  letter-spacing: 0.2em;
+  color: var(--rose);
+  flex-shrink: 0;
+}
+
+/* ============================================================================
+   Tablet Layout <= 1024px: Horizontal Scroll-Snap Crypt Deck
+   ============================================================================ */
+@media (max-width: 1024px) {
+  .rules {
+    --rules-overlap-vh: 10;
+    --coffin-card-w: min(46vw, 355px);
+    padding-inline: clamp(1rem, 3vw, 2rem);
+  }
+
+  .rules-deck {
+    justify-content: flex-start;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    gap: 1.5rem;
+    padding-inline: 1.5rem;
+    padding-block: 1rem 2rem;
+  }
+
+  .coffin-entrance {
+    scroll-snap-align: center;
+  }
+
+  .coffin-rest--0,
+  .coffin-rest--1,
+  .coffin-rest--2 {
+    transform: none;
+  }
+
+  .coffin-rule-item {
+    font-size: 16px;
+  }
+}
+
+/* ============================================================================
+   Mobile Layout <= 640px (verified at 390px and 320px): Stacked Tap-to-Flip
+   ============================================================================ */
+@media (max-width: 640px) {
+  .rules {
+    --rules-overlap-vh: 6;
+    --coffin-card-w: min(86vw, 336px);
+    padding-inline: 0.85rem;
+  }
+
+  .rules-deck {
+    flex-direction: column;
+    align-items: center;
+    overflow-x: visible;
+    scroll-snap-type: none;
+    padding-inline: 0;
+    gap: 2.25rem;
+  }
+
+  .coffin-back-content {
+    padding: 9% 19% 9%;
+  }
+
+  .coffin-back-title {
+    font-size: 1.5rem;
+  }
+
+  .coffin-rule-item {
+    font-size: 16px;
+    line-height: 1.28;
+  }
+}
+
+@media (max-width: 360px) {
+  .coffin-rule-item {
+    font-size: 15px;
+    line-height: 1.25;
+  }
+}
+
+@media (forced-colors: active) {
+  .coffin-face--back {
+    background: Canvas;
+    color: CanvasText;
+  }
+
+  .coffin-back-hex-inner {
+    stroke: CanvasText;
+  }
+
+  .coffin-rule-item,
+  .coffin-back-title,
+  .coffin-back-numeral,
+  .coffin-back-counter {
+    color: CanvasText;
+    text-shadow: none;
+  }
+}

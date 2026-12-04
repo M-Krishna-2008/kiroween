@@ -1,0 +1,25 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "reduced-motion-check-on-create",
+      "description": "When a new section or page component is created, check reduced-motion handling and unmount cleanup.",
+      "trigger": "PostFileCreate",
+      "matcher": "(^|[\\\\/])src[\\\\/](sections|pages)[\\\\/].*\\.(ts|tsx)$",
+      "action": {
+        "type": "agent",
+        "prompt": "A new file under src/sections or src/pages was created. If it animates anything (GSAP, ScrollTrigger, requestAnimationFrame, canvas, video, WebGL, CSS animation), check it against .kiro/steering/tech.md and .kiro/steering/motion-performance.md: (1) prefers-reduced-motion is read with matchMedia, changes are listened to, and there is a static or opacity-only path with no pin and no canvas loop; (2) every effect that creates tweens, timelines, ScrollTriggers, matchMedia contexts, listeners, observers, timers, rAF loops, ImageBitmaps or WebGL resources returns a cleanup that releases them; (3) loops and media pause when offscreen or when the tab is hidden; (4) ScrollTrigger distances use getScrollLengthScale(). Report each gap as file:line with a one-line fix. If everything is handled, reply with one line: Reduced motion and cleanup look fine. Do not edit unless the user asked for changes in this turn."
+      }
+    },
+    {
+      "name": "reduced-motion-check-on-save",
+      "description": "When a section or page component changes, check reduced-motion handling and unmount cleanup.",
+      "trigger": "PostFileSave",
+      "matcher": "(^|[\\\\/])src[\\\\/](sections|pages)[\\\\/].*\\.(ts|tsx)$",
+      "action": {
+        "type": "agent",
+        "prompt": "A file under src/sections or src/pages changed. If it animates anything (GSAP, ScrollTrigger, requestAnimationFrame, canvas, video, WebGL, CSS animation), check it against .kiro/steering/tech.md and .kiro/steering/motion-performance.md: (1) prefers-reduced-motion is read with matchMedia, changes are listened to, and there is a static or opacity-only path with no pin and no canvas loop; (2) every effect that creates tweens, timelines, ScrollTriggers, matchMedia contexts, listeners, observers, timers, rAF loops, ImageBitmaps or WebGL resources returns a cleanup that releases them; (3) loops and media pause when offscreen or when the tab is hidden; (4) ScrollTrigger distances use getScrollLengthScale(). Check once per turn, after the last edit. Report each gap as file:line with a one-line fix. If everything is handled, reply with one line: Reduced motion and cleanup look fine. Do not edit unless the user asked for changes in this turn."
+      }
+    }
+  ]
+}
